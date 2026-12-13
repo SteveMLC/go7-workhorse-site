@@ -26,20 +26,22 @@ export default async function ChangelogPage() {
       />
       <SiteNav current={page.path} />
 
-      <main className="sub" id="main">
+      <main id="main">
         <PageHero
           title="Changelog."
           lead="What changed, release by release. Read from GitHub Releases, where the installers are."
         />
 
-        <section className="log-wrap rise" style={{ ["--i" as string]: 3 }} aria-label="Releases">
+        <section className="wrap" aria-label="Releases">
           <ChangelogLive initial={releases} />
         </section>
 
-        <p className="prose-note center">
-          Versions follow the repo's rules; the desk checks GitHub for a newer release from Settings → Profile.{" "}
-          <a href={RELEASES_INDEX_URL}>All releases on GitHub</a>.
-        </p>
+        <div className="wrap page-end">
+          <p className="note">
+            Versions follow the repo's rules; the desk checks GitHub for a newer release from Settings → Profile.{" "}
+            <a href={RELEASES_INDEX_URL}>All releases on GitHub</a>.
+          </p>
+        </div>
       </main>
 
       <SiteFooter />

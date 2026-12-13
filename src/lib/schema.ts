@@ -27,7 +27,7 @@ export function organizationLd() {
     "@id": ORG_ID,
     name: "Go7 Studio",
     url: GO7STUDIO_URL,
-    logo: absoluteUrl("/logo.png"),
+    logo: `${GO7STUDIO_URL}/images/branding/go7studio-logo-square.png`,
     sameAs: ["https://github.com/go7studio"],
   };
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** The top of a subpage: a small light, the title, one line under it. */
+/** The top of a subpage: the title, and one line beside it. */
 export function PageHero({
   title,
   lead,
@@ -11,19 +11,10 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="sub-hero">
-      <div className="sub-halo" aria-hidden="true" />
-      <h1 className="rise" style={{ ["--i" as string]: 1 }}>
-        {title}
-      </h1>
-      <p className="sub-lead rise" style={{ ["--i" as string]: 2 }}>
-        {lead}
-      </p>
-      {children ? (
-        <div className="rise" style={{ ["--i" as string]: 3 }}>
-          {children}
-        </div>
-      ) : null}
+    <section className="wrap page-top">
+      <h1 className="title-xl">{title}</h1>
+      <p className="page-lead">{lead}</p>
+      {children}
     </section>
   );
 }

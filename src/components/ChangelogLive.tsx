@@ -63,7 +63,7 @@ export function ChangelogLive({ initial }: { initial: Release[] }) {
               ) : null}
             </p>
           </header>
-          <div className="release-body">
+          <div className="prose release-body">
             {release.blocks.length ? <Blocks blocks={release.blocks} /> : <p className="log-quiet">No notes for this release.</p>}
           </div>
         </article>

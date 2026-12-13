@@ -1,15 +1,15 @@
-import { Cta } from "@/components/Cta";
+import { ClosingBand } from "@/components/ClosingBand";
 import { DeskWindow } from "@/components/DeskWindow";
 import { DownloadLink } from "@/components/DownloadLink";
 import { JsonLd } from "@/components/JsonLd";
-import { Pointer } from "@/components/Pointer";
+import { Sentences } from "@/components/Sentences";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { Stage } from "@/components/Stage";
 import { HOME_FACTS } from "@/lib/content";
 import { PAGES } from "@/lib/pages";
 import { homeFactsLd, organizationLd, webSiteLd } from "@/lib/schema";
-import { homeModel } from "@/lib/site";
+import { homeModel, picture } from "@/lib/site";
 
 export default function HomePage() {
   const model = homeModel();
@@ -17,20 +17,19 @@ export default function HomePage() {
   return (
     <div className="page">
       <JsonLd data={[organizationLd(), webSiteLd(), homeFactsLd()]} />
-      <Pointer />
       <SiteNav current="/" />
 
       <main id="main">
-        <section className="hero">
-          <div className="halo" aria-hidden="true">
-            <i />
-          </div>
-
+        <section className="wrap hero">
           <div className="mark">
             <picture>
-              <source srcSet="/horse.webp" type="image/webp" />
+              <source
+                srcSet={`${picture("/horse.webp")} 541w, ${picture("/horse-1058.webp")} 1058w`}
+                sizes="(min-width: 47.5rem) 33vw, 140px"
+                type="image/webp"
+              />
               <img
-                src="/horse.png"
+                src={picture("/horse.png")}
                 alt=""
                 width={541}
                 height={640}
@@ -40,82 +39,60 @@ export default function HomePage() {
             </picture>
           </div>
 
-          <p className="eyebrow rise" style={{ ["--i" as string]: 1 }}>
-            Desktop app · Windows and macOS
-          </p>
-          <h1 className="rise" style={{ ["--i" as string]: 2 }}>
-            {model.productName}
-          </h1>
-          <p className="desk-line rise" style={{ ["--i" as string]: 3 }}>
-            {model.deskLine}
-          </p>
-          <p className="lead rise" style={{ ["--i" as string]: 4 }}>
-            {model.lead}
-          </p>
+          <div>
+            <p className="eyebrow">Desktop app · Windows and macOS</p>
+            <h1 className="hero-logo">
+              <img src={picture("/go7-workhorse.svg")} alt={model.productName} width={656} height={63} />
+            </h1>
+            <p className="desk-line title-lg">
+              <Sentences text={model.deskLine} />
+            </p>
+            <p className="lead">{model.lead}</p>
 
-          <div className="actions rise" style={{ ["--i" as string]: 5 }}>
-            {model.downloads.map((item) => (
-              <DownloadLink
-                key={item.platform}
-                action={item}
-                className={`btn btn-primary btn-${item.platform}`}
-              />
-            ))}
-          </div>
-
-          <p className="repo rise" style={{ ["--i" as string]: 6 }}>
-            <a className="more" href={model.repoUrl} data-analytics-outbound="repo_click">
-              {model.repoLabel}
-              <span aria-hidden="true">›</span>
-            </a>
-          </p>
-
-          <div className="thread rise" style={{ ["--i" as string]: 7 }} aria-hidden="true" />
-        </section>
-
-        <section className="shot" aria-labelledby="claim">
-          <Stage>
-            <h2 id="claim" className="claim">
-              {model.subscriptionClaim}
-            </h2>
-            <div className="stage-wrap">
-              <div className="stage-glow" aria-hidden="true" />
-              <div className="tilt">
-                <DeskWindow />
-                <div className="sheen" aria-hidden="true" />
-              </div>
-            </div>
-          </Stage>
-        </section>
-
-        <section className="facts" aria-labelledby="facts-title">
-          <Stage>
-            <h2 id="facts-title" className="section-title">
-              What it does.
-            </h2>
-            <div className="tiles">
-              {HOME_FACTS.map((fact, index) => (
-                <article className="tile" key={fact.title} style={{ ["--i" as string]: index }}>
-                  <h3>{fact.title}</h3>
-                  <p>{fact.body}</p>
-                </article>
+            <div className="actions">
+              {model.downloads.map((item) => (
+                <DownloadLink key={item.platform} action={item} className="btn" />
               ))}
             </div>
-            <p className="tiles-more">
-              <a className="more" href={PAGES.features.path}>
-                Everything it does<span aria-hidden="true">›</span>
+
+            <p className="repo">
+              <a className="more" href={model.repoUrl} data-analytics-outbound="repo_click">
+                {model.repoLabel}
+                <span aria-hidden="true">›</span>
               </a>
             </p>
+          </div>
+        </section>
+
+        <section className="wrap shot" aria-labelledby="claim">
+          <h2 id="claim" className="title-lg">
+            {model.subscriptionClaim}
+          </h2>
+          <Stage>
+            <div className="panel">
+              <DeskWindow />
+            </div>
           </Stage>
         </section>
 
-        <section className="outro" aria-labelledby="outro-title">
-          <h2 id="outro-title" className="outro-title">
-            {model.deskLine}
+        <section className="wrap facts" aria-labelledby="facts-title">
+          <h2 id="facts-title" className="title-lg">
+            What it does.
           </h2>
-          <p className="outro-lead">Windows and macOS. Open source under MIT.</p>
-          <Cta linkHref={PAGES.docs.path} linkLabel="Read the docs" />
+          <div className="fact-grid">
+            {HOME_FACTS.map((fact) => (
+              <article className="fact" key={fact.title}>
+                <h3>{fact.title}</h3>
+                <p>{fact.body}</p>
+              </article>
+            ))}
+          </div>
+          <a className="more" href={PAGES.features.path}>
+            Everything it does<span aria-hidden="true">›</span>
+          </a>
         </section>
+
+        <ClosingBand title={model.deskLine} linkHref={PAGES.docs.path} linkLabel="Read the docs" />
       </main>
 
       <SiteFooter />

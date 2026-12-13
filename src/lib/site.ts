@@ -14,6 +14,19 @@ export const RELEASES_URL =
   "https://github.com/go7studio/Go7-Workhorse/releases/latest";
 export const SITE_ORIGIN = "https://go7workhorse.com";
 
+/**
+ * Browsers keep the site's pictures for days (the header rule in vercel.json).
+ * When a picture changes and keeps its address, raise this number and every page asks again.
+ */
+const PICTURE_EDITION = 2;
+
+export function picture(path: string): string {
+  return `${path}?v=${PICTURE_EDITION}`;
+}
+
+/** The picture a shared link shows. */
+export const SHARE_PICTURE = { url: picture("/og.png"), width: 1200, height: 630, alt: PRODUCT_NAME };
+
 /** Stable @id values so every JSON-LD block on the site names the same three things. */
 export const APP_ID = `${SITE_ORIGIN}/#software`;
 export const ORG_ID = `${STUDIO_URL}/#organization`;
