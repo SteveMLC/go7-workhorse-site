@@ -46,7 +46,7 @@
       ]
     },
     {
-      "source": "/:file(favicon.ico|logo.png|logo-64.webp|horse.webp|horse.png|og.png)",
+      "source": "/:file(favicon.ico|apple-touch-icon.png|logo.png|logo-64.webp|horse.webp|horse-1058.webp|horse.png|go7-workhorse.svg|go7-studio.svg|og.png)",
       "headers": [
         {
           "key": "Cache-Control",

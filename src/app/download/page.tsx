@@ -26,17 +26,17 @@ export default function DownloadPage() {
       />
       <SiteNav current={page.path} />
 
-      <main className="sub" id="main">
+      <main id="main">
         <PageHero
           title="Download."
           lead="Windows and macOS. Installers come from GitHub Releases, built and signed for each platform."
         />
 
-        <section className="dl-wrap rise" style={{ ["--i" as string]: 3 }} aria-label="Installers">
+        <section className="wrap" aria-label="Installers">
           <LatestRelease />
         </section>
 
-        <article className="prose prose-cols">
+        <article className="wrap prose steps">
           <section className="doc-section" id="mac">
             <h2>On a Mac</h2>
             <ul>
@@ -73,9 +73,11 @@ export default function DownloadPage() {
           </section>
         </article>
 
-        <p className="prose-note center">
-          Need a hand? <a href={PAGES.docs.path}>Read the docs</a> or open an issue in the public repo.
-        </p>
+        <div className="wrap page-end">
+          <p className="note">
+            Need a hand? <a href={PAGES.docs.path}>Read the docs</a> or open an issue in the public repo.
+          </p>
+        </div>
       </main>
 
       <SiteFooter />

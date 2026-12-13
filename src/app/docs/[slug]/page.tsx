@@ -46,9 +46,9 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
       />
       <SiteNav current={path} />
 
-      <main className="sub docs-layout" id="main">
+      <main className="wrap docs-layout" id="main">
         <article className="doc">
-          <header className="doc-head">
+          <header>
             <p className="doc-crumb">
               <a href={PAGES.docs.path}>Docs</a>
               <span aria-hidden="true"> / </span>
@@ -56,20 +56,12 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
                 {String(index + 1).padStart(2, "0")} of {String(DOCS.length).padStart(2, "0")}
               </span>
             </p>
-            <h1 className="rise" style={{ ["--i" as string]: 1 }}>
-              {doc.title}
-            </h1>
-            <p className="doc-lead rise" style={{ ["--i" as string]: 2 }}>
-              {doc.lead}
-            </p>
-            {doc.sections.length > 1 ? (
-              <div className="rise" style={{ ["--i" as string]: 3 }}>
-                <OnThisPage sections={doc.sections} />
-              </div>
-            ) : null}
+            <h1 className="title-lg">{doc.title}</h1>
+            <p className="doc-lead">{doc.lead}</p>
+            {doc.sections.length > 1 ? <OnThisPage sections={doc.sections} /> : null}
           </header>
 
-          <div className="prose doc-body">
+          <div className="prose">
             <Sections sections={doc.sections} />
 
             {doc.faq ? (
@@ -88,7 +80,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
 
           <nav className="doc-nav" aria-label="Next and previous">
             {prev ? (
-              <a className="doc-nav-prev" href={`${PAGES.docs.path}/${prev.slug}`}>
+              <a href={`${PAGES.docs.path}/${prev.slug}`}>
                 <span>Previous</span>
                 <strong>{prev.title}</strong>
               </a>

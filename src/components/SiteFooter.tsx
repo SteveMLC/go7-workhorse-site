@@ -1,20 +1,26 @@
 import { FOOTER_LINKS } from "@/lib/pages";
-import { PRODUCT_NAME } from "@/lib/site";
+import { PRODUCT_NAME, STUDIO_NAME, STUDIO_URL, picture } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="foot">
-      <span className="foot-brand">
-        <img src="/logo-64.webp" alt="" width={18} height={18} />
-        {PRODUCT_NAME} · MIT · Go7 Studio
-      </span>
-      <nav className="foot-links" aria-label="Footer">
-        {FOOTER_LINKS.map((link) => (
-          <a key={link.href} href={link.href} data-analytics-outbound={link.analyticsEvent}>
-            {link.label}
+    <footer className="foot-wrap">
+      <div className="wrap foot">
+        <div>
+          <a className="foot-studio" href={STUDIO_URL}>
+            <img src={picture("/go7-studio.svg")} alt={STUDIO_NAME} width={132} height={18} />
           </a>
-        ))}
-      </nav>
+          <p className="foot-line">
+            {PRODUCT_NAME} · MIT · {STUDIO_NAME}
+          </p>
+        </div>
+        <nav className="foot-links" aria-label="Footer">
+          {FOOTER_LINKS.map((link) => (
+            <a key={link.href} href={link.href} data-analytics-outbound={link.analyticsEvent}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
     </footer>
   );
 }

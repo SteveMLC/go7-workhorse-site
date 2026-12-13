@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cta } from "@/components/Cta";
+import { ClosingBand } from "@/components/ClosingBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -29,26 +29,28 @@ export default function DocsIndexPage() {
       />
       <SiteNav current={page.path} />
 
-      <main className="sub" id="main">
+      <main id="main">
         <PageHero
           title="Docs."
           lead="Install, connect what you already pay for, and read leftover. Short on purpose. The repo holds the rest."
         />
 
-        <ol className="doc-cards" aria-label="Guides">
-          {DOCS.map((doc, index) => (
-            <li key={doc.slug} className="doc-card rise" style={{ ["--i" as string]: Math.min(index, 8) + 2 }}>
-              <a href={`${page.path}/${doc.slug}`}>
-                <span className="doc-card-n">{String(index + 1).padStart(2, "0")}</span>
-                <strong>{doc.title}</strong>
-                <span className="doc-card-lead">{doc.lead}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
+        <div className="wrap">
+          <ol className="guides" aria-label="Guides">
+            {DOCS.map((doc, index) => (
+              <li key={doc.slug} className="guide">
+                <a href={`${page.path}/${doc.slug}`}>
+                  <span className="guide-n">{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{doc.title}</strong>
+                  <span className="guide-lead">{doc.lead}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-        <section className="contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" className="section-title">
+        <section className="wrap contact" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title" className="title-lg">
             Get in touch.
           </h2>
           <ul className="contact-list">
@@ -65,18 +67,12 @@ export default function DocsIndexPage() {
               </li>
             ))}
           </ul>
-          <p className="prose-note center">
+          <p className="note">
             Something missing? The <a href={REPO_URL}>public repo</a> has the README, every release, and an issue tracker.
           </p>
         </section>
 
-        <section className="outro" aria-labelledby="outro-title">
-          <h2 id="outro-title" className="outro-title">
-            Get the desk.
-          </h2>
-          <p className="outro-lead">Windows and macOS. Open source under MIT.</p>
-          <Cta linkHref={PAGES.features.path} linkLabel="Everything it does" />
-        </section>
+        <ClosingBand title="Get the desk." linkHref={PAGES.features.path} linkLabel="Everything it does" />
       </main>
 
       <SiteFooter />

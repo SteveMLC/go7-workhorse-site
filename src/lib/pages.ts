@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DESK_LINE, DISCORD_URL, PRODUCT_NAME, RELEASES_URL, REPO_URL, SITE_ORIGIN } from "./site.ts";
+import { DESK_LINE, DISCORD_URL, PRODUCT_NAME, RELEASES_URL, REPO_URL, SHARE_PICTURE, SITE_ORIGIN } from "./site.ts";
 import { LLMS_TXT_CLICK_EVENT, REPO_CLICK_EVENT } from "./analytics.ts";
 
 /** Every human page on the site. Add here, and the nav, footer, sitemap and llms.txt follow. */
@@ -104,14 +104,14 @@ export function metadataFor(page: { path: string; title: string; description: st
       description: page.description,
       url: page.path,
       siteName: PRODUCT_NAME,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: PRODUCT_NAME }],
+      images: [SHARE_PICTURE],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: page.description,
-      images: ["/og.png"],
+      images: [SHARE_PICTURE.url],
     },
   };
 }

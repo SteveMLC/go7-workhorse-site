@@ -1,4 +1,4 @@
-import { PRODUCT_NAME } from "@/lib/site";
+import { PRODUCT_NAME, picture } from "@/lib/site";
 
 type Vendor = "grok" | "claude" | "codex" | "cursor";
 
@@ -32,7 +32,7 @@ export function DeskWindow() {
       <div className="desk-body">
         <aside className="desk-side" aria-hidden="true">
           <div className="side-brand">
-            <img src="/logo-64.webp" alt="" width={22} height={22} />
+            <img src={picture("/logo-64.webp")} alt="" width={22} height={22} />
             <span>{PRODUCT_NAME}</span>
           </div>
           <div className="side-search">Search all chats</div>
@@ -43,9 +43,9 @@ export function DeskWindow() {
           <div className="side-row">Rampart</div>
 
           <div className="side-label">Chats</div>
-          {CHATS.map((chat, index) => (
+          {CHATS.map((chat) => (
             <div className="side-row" key={chat.vendor}>
-              <span className={`dot ${chat.vendor}${index === 2 ? " live" : ""}`} />
+              <span className={`dot ${chat.vendor}`} />
               {chat.title}
             </div>
           ))}

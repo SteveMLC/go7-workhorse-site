@@ -48,13 +48,15 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           case "video":
             return (
               <figure className="shotfig" key={index}>
-                <LazyVideo
-                  src={block.src}
-                  poster={block.poster}
-                  width={block.width}
-                  height={block.height}
-                  alt={block.alt}
-                />
+                <div className="panel">
+                  <LazyVideo
+                    src={block.src}
+                    poster={block.poster}
+                    width={block.width}
+                    height={block.height}
+                    alt={block.alt}
+                  />
+                </div>
                 {block.caption ? (
                   <figcaption>
                     <Inline text={block.caption} />
@@ -65,7 +67,9 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           case "image":
             return (
               <figure className="shotfig" key={index}>
-                <img src={block.src} width={block.width} height={block.height} alt={block.alt} loading="lazy" decoding="async" />
+                <div className="panel">
+                  <img src={block.src} width={block.width} height={block.height} alt={block.alt} loading="lazy" decoding="async" />
+                </div>
                 {block.caption ? (
                   <figcaption>
                     <Inline text={block.caption} />
@@ -112,6 +116,20 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
+function isFootage(block: Block): boolean {
+  return block.kind === "video" || block.kind === "image";
+}
+
+/** Splits a section into runs: each clip alone, and the text between two clips together. */
+function runs(blocks: Block[]): Block[][] {
+  const out: Block[][] = [];
+  blocks.forEach((block, index) => {
+    if (index === 0 || isFootage(block) || isFootage(blocks[index - 1])) out.push([]);
+    out[out.length - 1].push(block);
+  });
+  return out;
+}
+
 /** A run of titled sections with anchor ids, for the long pages. */
 export function Sections({ sections }: { sections: Section[] }) {
   return (
@@ -121,7 +139,11 @@ export function Sections({ sections }: { sections: Section[] }) {
           <h2>
             <a href={`#${section.id}`}>{section.title}</a>
           </h2>
-          <Blocks blocks={section.blocks} />
+          {runs(section.blocks).map((run, index) => (
+            <div className={isFootage(run[0]) ? "footage" : "doc-text"} key={index}>
+              <Blocks blocks={run} />
+            </div>
+          ))}
         </section>
       ))}
     </>
